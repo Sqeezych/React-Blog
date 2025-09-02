@@ -5,10 +5,5 @@ const Div = styled.div`
 `;
 
 export const App = () => {
-	return (
-		<>
-			<i className="fa fa-camera-retro"></i>
-			<Div>Приветственный компонентный блок</Div>
-		</>
-	);
+	return <></>;
 };
