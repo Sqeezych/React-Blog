@@ -5,20 +5,20 @@
 			"login": "Kirill",
 			"password": "qwerty123",
 			"registered_at": "2020-09-02",
-			"role_id": 1
+			"role_id": 0
 		}
 	],
 	"roles": [
 		{
-			"id": 1,
+			"id": 0,
 			"name": "Администратор"
 		},
 		{
-			"id": 2,
+			"id": 1,
 			"name": "Модератор"
 		},
 		{
-			"id": 3,
+			"id": 2,
 			"name": "Читатель"
 		},
 		{

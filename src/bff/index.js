@@ -1,1 +1,1 @@
-export * from "./bff.js"
+export * from "./bff.js";
