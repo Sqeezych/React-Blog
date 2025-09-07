@@ -1,23 +1,26 @@
 import { Routes, Route } from 'react-router-dom';
+import { Header, Footer } from './components';
 import styled from 'styled-components';
 
+const AppColumn = styled.div`
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	width: 1000px;
+	min-height: 100%;
+	margin: 0 auto;
+	background-color: #fff;
+`;
 const Content = styled.div`
 	padding: 120px 0;
 `;
 
-const H2 = styled.h2`
-	text-align: center;
-`;
-
-const Header = () => <div>Шапка</div>;
-const Footer = () => <div>Футер</div>;
-
 export const Blog = () => {
 	return (
-		<>
+		<AppColumn>
 			<Header />
 			<Content>
-				<H2>Заголовок h2</H2>
+				<h2>Контент страницы</h2>
 				<Routes>
 					<Route path="/" element={<div>Главная страница</div>} />
 					<Route path="/login" element={<div>Авторизация</div>} />
@@ -29,6 +32,6 @@ export const Blog = () => {
 				</Routes>
 			</Content>
 			<Footer />
-		</>
+		</AppColumn>
 	);
 };
