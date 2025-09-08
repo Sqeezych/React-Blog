@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { Logo } from '../header/components/logo/logo.jsx';
 import styled from 'styled-components';
 
 const FooterContainer = ({ className }) => {
@@ -21,15 +20,31 @@ const FooterContainer = ({ className }) => {
 
 	return (
 		<footer className={className}>
-			<Logo />
-			{city}
-			{temperature}
-			{weather}
+			<div>
+				<div>Блог веб-разработчика</div>
+				<div>web@developer.ru</div>
+			</div>
+			<div>
+				<div>
+					{city},{' '}
+					{new Date().toLocaleString('ru', { day: 'numeric', month: 'long' })}
+				</div>
+				<div>
+					{temperature} градусов, {weather}
+				</div>
+			</div>
 		</footer>
 	);
 };
 
 export const Footer = styled(FooterContainer)`
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
 	height: 120px;
-	box-shadow: 0px 1px 14px #000;
+	width: 1000px;
+	padding: 20px 40px;
+	font-weight: bold;
+	background-color: #fff;
+	box-shadow: 0px 2px 17px #000;
 `;
