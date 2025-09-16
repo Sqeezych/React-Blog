@@ -18,21 +18,37 @@ const FooterContainer = ({ className }) => {
 			});
 	}, []);
 
+	// Если погода не подгрузилась, пользователь видит, что она загружается
+	const WeatherMessage = () => {
+		return (
+			<>
+				{!city ? (
+					<div>Погода загружается...</div>
+				) : (
+					<div>
+						<div>
+							{city},{' '}
+							{new Date().toLocaleString('ru', {
+								day: 'numeric',
+								month: 'long',
+							})}
+						</div>
+						<div>
+							{temperature} градусов, {weather}
+						</div>
+					</div>
+				)}
+			</>
+		);
+	};
+
 	return (
 		<footer className={className}>
 			<div>
 				<div>Блог веб-разработчика</div>
 				<div>web@developer.ru</div>
 			</div>
-			<div>
-				<div>
-					{city},{' '}
-					{new Date().toLocaleString('ru', { day: 'numeric', month: 'long' })}
-				</div>
-				<div>
-					{temperature} градусов, {weather}
-				</div>
-			</div>
+			<WeatherMessage />
 		</footer>
 	);
 };

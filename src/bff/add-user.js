@@ -1,6 +1,6 @@
 import { generateDate } from './generate-date';
 
-export const addUser = (login, password) => {
+export const addUser = (login, password) =>
 	fetch('http://localhost:3000/users', {
 		method: 'POST',
 		headers: {
@@ -13,4 +13,3 @@ export const addUser = (login, password) => {
 			role_id: 2,
 		}),
 	});
-};
