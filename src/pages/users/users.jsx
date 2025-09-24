@@ -1,53 +1,60 @@
 import { useEffect, useState } from 'react';
-import { H2 } from '../../components';
+import { H2, Content } from '../../components';
 import { TableRow, UserRow } from './components';
 import { useServerRequest } from '../../hooks';
+import { ROLE } from '../../constants';
 import styled from 'styled-components';
 
 const UsersContainer = ({ className }) => {
+	const [users, setUsers] = useState([]);
 	const [roles, setRoles] = useState([]);
+	const [errorMessage, setErrorMessage] = useState(null);
+	const [shouldUpdateUsersList, setShouldUpdateUsersList] = useState(false);
 	const requestServer = useServerRequest();
-	const users = [];
 
 	useEffect(() => {
-		requestServer('fetchRoles').then(({ rolesError, res }) => {
-			if (rolesError) {
-				return;
-			}
-			setRoles(res);
-		});
-	}, []);
+		Promise.all([requestServer('fetchUsers'), requestServer('fetchRoles')]).then(
+			([usersRes, rolesRes]) => {
+				if (usersRes.error || rolesRes.error) {
+					setErrorMessage(usersRes.error || rolesRes.error);
+					return;
+				}
 
-	const errorMessage = rolesError || usersError;
+				setUsers(usersRes.res);
+				setRoles(rolesRes.res);
+			},
+		);
+	}, [requestServer, shouldUpdateUsersList]);
+
+	const onUserRemove = (userId) => {
+		requestServer('removeUser', userId).then(() => {
+			setShouldUpdateUsersList(!shouldUpdateUsersList);
+		});
+	};
 
 	return (
 		<div className={className}>
-			{errorMessage ? (
-				<>
-					<H2>Ошибка</H2>
-					<div>{errorMessage}</div>
-				</>
-			) : (
-				<>
-					<H2>Пользователи</H2>
-					<div>
-						<TableRow>
-							<div className="login-column">Логин</div>
-							<div className="registered-at-column">Дата регистрации</div>
-							<div className="role-column">Роль</div>
-						</TableRow>
-						{users.map(({ id, login, registeredAt, roleId }) => (
-							<UserRow
-								key={id}
-								login={login}
-								registeredAt={registeredAt}
-								roleId={roleId}
-								roles={roles}
-							/>
-						))}
-					</div>
-				</>
-			)}
+			<Content error={errorMessage}>
+				<H2>Пользователи</H2>
+				<div>
+					<TableRow>
+						<div className="login-column">Логин</div>
+						<div className="registered-at-column">Дата регистрации</div>
+						<div className="role-column">Роль</div>
+					</TableRow>
+					{users.map(({ id, login, registeredAt, roleId }) => (
+						<UserRow
+							key={id}
+							id={id}
+							login={login}
+							registeredAt={registeredAt}
+							roleId={roleId}
+							roles={roles.filter(({ id }) => id !== ROLE.GUEST)}
+							onUserRemove={() => onUserRemove(id)}
+						/>
+					))}
+				</div>
+			</Content>
 		</div>
 	);
 };

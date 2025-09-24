@@ -7,9 +7,11 @@ const TableRowContainer = ({ className, children }) => (
 export const TableRow = styled(TableRowContainer)`
 	display: flex;
 	align-items: center;
+	border: ${({ border }) => (border ? '1px solid #000' : 'none')};
 
 	& > div {
 		padding: 0 10px;
+		display: flex;
 	}
 
 	& .login-column {
