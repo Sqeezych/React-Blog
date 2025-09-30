@@ -1,1 +1,1 @@
-export { server } from './server.js';
+export * as server from './operations';
