@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useState, useRef, useLayoutEffect } from 'react';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { Input, Icon } from '../../../../components';
@@ -12,47 +12,56 @@ const PostFormContainer = ({
 	className,
 	post: { id, title, content, imageUrl, publishedAt },
 }) => {
-	const imageUrlRef = useRef(null);
-	const titleRef = useRef(null);
+	const [imageUrlValue, setImageUrlValue] = useState(imageUrl);
+	const [titleValue, setTitleValue] = useState(title);
 	const contentRef = useRef(null);
+
+	useLayoutEffect(() => {
+		setImageUrlValue(imageUrl);
+		setTitleValue(title);
+	}, [title, imageUrl]);
 
 	const dispatch = useDispatch();
 	const navigate = useNavigate();
 	const requestServer = useServerRequest();
 
 	const onSave = () => {
-		const newImageUrl = imageUrlRef.current.value;
-		const newTitle = titleRef.current.value;
 		const newContent = sanitizeContent(contentRef.current.innerHTML);
 
 		dispatch(
 			savePostAsync(requestServer, {
 				id,
-				imageUrl: newImageUrl,
-				title: newTitle,
+				imageUrl: imageUrlValue,
+				title: titleValue,
 				content: newContent,
 			}),
-		).then(() => {
-			navigate(`/post/${id}`);
-		});
+		).then(({ id }) => navigate(`/post/${id}`));
 	};
+
+	const onImageUrlChange = ({ target }) => setImageUrlValue(target.value);
+	const onTitleChange = ({ target }) => setTitleValue(target.value);
 
 	return (
 		<div className={className}>
 			<Input
-				ref={imageUrlRef}
-				defaultValue={imageUrl}
 				placeholder="Изображение..."
+				value={imageUrlValue}
+				onChange={onImageUrlChange}
 			/>
-			<Input ref={titleRef} defaultValue={title} placeholder="Заголовок..." />
+			<Input
+				placeholder="Заголовок..."
+				value={titleValue}
+				onChange={onTitleChange}
+			/>
 			<SpecialPanel
 				publishedAt={publishedAt}
+				id={id}
 				margin="10px 0 20px"
 				editButton={
 					<Icon
 						id="fa-floppy-o"
-						margin="0 10px 0 0"
-						size="16px"
+						margin="0 0 0 0"
+						size="18px"
 						onClick={onSave}
 					/>
 				}
@@ -78,5 +87,8 @@ export const PostForm = styled(PostFormContainer)`
 	& .post-text {
 		white-space: pre-line;
 		font-size: 16px;
+		min-height: 80px;
+		border: 1px solid black;
+		padding: 10px;
 	}
 `;

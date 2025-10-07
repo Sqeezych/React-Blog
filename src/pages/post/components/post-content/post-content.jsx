@@ -14,12 +14,13 @@ const PostContentContainer = ({
 			<img src={imageUrl || null} alt={title} width="280" height="150" />
 			<H2>{title}</H2>
 			<SpecialPanel
+				id={id}
 				publishedAt={publishedAt}
 				margin="-20px 0 20px"
 				editButton={
 					<Icon
 						id="fa-pencil-square-o"
-						margin="2px 10px 0 0"
+						margin="2px 0 0 0"
 						size="16px"
 						onClick={() => {
 							navigate(`/post/${id}/edit`);
