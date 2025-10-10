@@ -18,6 +18,6 @@ export const Button = styled(ButtonContainer)`
 	height: 32px;
 	background-color: #eee;
 	&:hover {
-		cursor: pointer;
+		cursor: ${({ disabled }) => (disabled ? 'default' : 'pointer')};
 	}
 `;
