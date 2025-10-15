@@ -19,8 +19,10 @@ const PaginationContainer = ({ className, page, lastPage, setPage }) => {
 
 export const Pagination = styled(PaginationContainer)`
 	display: flex;
-	margin: 20px 0 0;
 	padding: 0 35px;
+	position: absolute;
+	bottom: 150px;
+	width: 960px;
 
 	& button {
 		margin: 0 5px;
