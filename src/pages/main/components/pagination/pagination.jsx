@@ -22,7 +22,8 @@ export const Pagination = styled(PaginationContainer)`
 	padding: 0 35px;
 	position: absolute;
 	bottom: 150px;
-	width: 960px;
+	left: 0;
+	width: 100%;
 
 	& button {
 		margin: 0 5px;
@@ -33,6 +34,7 @@ export const Pagination = styled(PaginationContainer)`
 	& .current-page {
 		width: 100%;
 		height: 32px;
+		margin: 0 5px;
 		line-height: 29px;
 		text-align: center;
 		font-size: 18px;

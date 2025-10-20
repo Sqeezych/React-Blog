@@ -3,11 +3,10 @@ import { useMatch, useParams } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
 import { useServerRequest } from '../../hooks';
 import { PostContent, PostForm, Comments } from './components';
-import { chechAccess } from '../../utils';
-import { ROLE, ERROR } from '../../constants';
+import { ROLE } from '../../constants';
 import { Error, PrivateContent } from '../../components';
 import { loadPostAsync, RESET_POST_DATA } from '../../actions';
-import { selectPost, selectUserRole } from '../../selectors';
+import { selectPost } from '../../selectors';
 import styled from 'styled-components';
 
 const PostContainer = ({ className }) => {
@@ -19,19 +18,12 @@ const PostContainer = ({ className }) => {
 	const isEditing = !!useMatch('/post/:id/edit');
 	const requestServer = useServerRequest();
 	const post = useSelector(selectPost);
-	const userRole = useSelector(selectUserRole);
 
 	useLayoutEffect(() => {
 		dispatch(RESET_POST_DATA);
-	}, [dispatch]);
+	}, [dispatch, isCreating]);
 
 	useEffect(() => {
-		if (!chechAccess([ROLE.ADMIN], userRole)) {
-			setError(ERROR.ACCESS_DENIED);
-			setIsLoading(false);
-			return;
-		}
-
 		if (isCreating) {
 			setIsLoading(false);
 			return;

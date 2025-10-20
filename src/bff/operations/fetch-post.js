@@ -1,4 +1,5 @@
-import { getPost, getComments, getUsers } from '../api';
+import { getPost } from '../api';
+import { getCommentsWithAuthor } from '../utils';
 
 export const fetchPost = async (postId) => {
 	let post;
@@ -17,24 +18,13 @@ export const fetchPost = async (postId) => {
 		};
 	}
 
-	const comments = await getComments(postId);
-
-	const users = await getUsers();
-
-	const commentsWithLogin = comments.map((comment) => {
-		const user = users.find(({ id }) => id === comment.authorId);
-
-		return {
-			...comment,
-			author: user?.login,
-		};
-	});
+	const commentsWithAuthor = await getCommentsWithAuthor(postId);
 
 	return {
 		error: null,
 		res: {
 			...post,
-			comments: commentsWithLogin,
+			comments: commentsWithAuthor,
 		},
 	};
 };

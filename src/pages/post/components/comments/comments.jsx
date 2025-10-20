@@ -2,16 +2,21 @@ import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Icon } from '../../../../components';
 import { Comment } from './components';
-import { selectUserId } from '../../../../selectors';
+import { selectUserId, selectUserRole } from '../../../../selectors';
 import { useServerRequest } from '../../../../hooks';
 import { addCommentAsync } from '../../../../actions';
+import { checkAccess } from '../../../../utils';
+import { ROLE } from '../../../../constants';
 import styled from 'styled-components';
 
 const CommentsContainer = ({ className, comments, postId }) => {
 	const [newComment, setNewComment] = useState('');
 	const dispatch = useDispatch();
 	const userId = useSelector(selectUserId);
+	const userRole = useSelector(selectUserRole);
 	const requestServer = useServerRequest();
+
+	const isGuest = checkAccess([ROLE.GUEST], userRole);
 
 	const onTargetChange = ({ target }) => setNewComment(target.value);
 	const onNewCommentAdd = (userId, postId, content) => {
@@ -21,20 +26,22 @@ const CommentsContainer = ({ className, comments, postId }) => {
 
 	return (
 		<div className={className}>
-			<div className="new-comment">
-				<textarea
-					name="comment"
-					value={newComment}
-					placeholder="Комментарий..."
-					onChange={onTargetChange}
-				/>
-				<Icon
-					id="fa-paper-plane-o"
-					size="16px"
-					margin="0 0 0 10px"
-					onClick={() => onNewCommentAdd(userId, postId, newComment)}
-				/>
-			</div>
+			{!isGuest && (
+				<div className="new-comment">
+					<textarea
+						name="comment"
+						value={newComment}
+						placeholder="Комментарий..."
+						onChange={onTargetChange}
+					/>
+					<Icon
+						id="fa-paper-plane-o"
+						size="16px"
+						margin="0 0 0 10px"
+						onClick={() => onNewCommentAdd(userId, postId, newComment)}
+					/>
+				</div>
+			)}
 			<div className="comments">
 				{comments.map(({ id, author, content, publishedAt }) => (
 					<Comment

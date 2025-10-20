@@ -1,12 +1,12 @@
 import { useSelector } from 'react-redux';
 import { selectUserRole } from '../../selectors';
 import { ERROR } from '../../constants';
-import { chechAccess } from '../../utils';
+import { checkAccess } from '../../utils';
 import { Error } from '../error/error.jsx';
 
-export const PrivateContent = ({ children, serverError = null, access }) => {
+export const PrivateContent = ({ children, access, serverError = null }) => {
 	const userRole = useSelector(selectUserRole);
-	const accessError = chechAccess(access, userRole) ? null : ERROR.ACCESS_DENIED;
+	const accessError = checkAccess(access, userRole) ? null : ERROR.ACCESS_DENIED;
 	const error = serverError || accessError;
 
 	return error ? <Error error={error} /> : children;

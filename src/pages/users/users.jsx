@@ -5,7 +5,7 @@ import { H2, PrivateContent } from '../../components';
 import { TableRow, UserRow } from './components';
 import { useServerRequest } from '../../hooks';
 import { ROLE } from '../../constants';
-import { chechAccess } from '../../utils';
+import { checkAccess } from '../../utils';
 import styled from 'styled-components';
 
 const UsersContainer = ({ className }) => {
@@ -17,7 +17,7 @@ const UsersContainer = ({ className }) => {
 	const userRole = useSelector(selectUserRole);
 
 	useEffect(() => {
-		if (!chechAccess([ROLE.ADMIN], userRole)) {
+		if (!checkAccess([ROLE.ADMIN], userRole)) {
 			return;
 		}
 
@@ -35,7 +35,7 @@ const UsersContainer = ({ className }) => {
 	}, [requestServer, shouldUpdateUsersList, userRole]);
 
 	const onUserRemove = (userId) => {
-		if (!chechAccess([ROLE.ADMIN], userRole)) {
+		if (!checkAccess([ROLE.ADMIN], userRole)) {
 			return;
 		}
 		requestServer('removeUser', userId).then(() => {
