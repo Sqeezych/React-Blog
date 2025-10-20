@@ -6,6 +6,13 @@
       "password": "qwerty123",
       "registered_at": "2020-09-02",
       "role_id": 0
+    },
+    {
+      "id": "002",
+      "login": "Kirya",
+      "password": "qwerty123",
+      "registered_at": "2020-09-02",
+      "role_id": 1
     }
   ],
   "roles": [
@@ -224,6 +231,17 @@
         "roleId": 0
       },
       "id": 3
+    },
+    {
+      "hash": "0.26323727192993917611829601810313761234283447265625",
+      "user": {
+        "id": "001",
+        "login": "Kirill",
+        "password": "qwerty123",
+        "registeredAt": "2020-09-02",
+        "roleId": 0
+      },
+      "id": 4
     }
   ]
 }

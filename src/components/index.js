@@ -6,5 +6,6 @@ export * from './button/button.jsx';
 export * from './h2/h2.jsx';
 export * from './auth-form-error/auth-form-error.jsx';
 export * from './auth-styled-form/auth-styled-form.jsx';
-export * from './content/content.jsx';
+export * from './private-content/private-content.jsx';
 export * from './modal/modal.jsx';
+export * from './error/error.jsx';
