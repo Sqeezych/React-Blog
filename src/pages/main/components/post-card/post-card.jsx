@@ -1,5 +1,7 @@
+import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
 import { Icon } from '../../../../components';
+import { getSlicedString } from '../../utils';
 import styled from 'styled-components';
 
 const PostCardContainer = ({
@@ -10,12 +12,14 @@ const PostCardContainer = ({
 	publishedAt,
 	commentsCount,
 }) => {
+	const titleForWiev = getSlicedString(title);
+
 	return (
 		<div className={className}>
 			<Link to={`/post/${id}`}>
 				<img className="post-card-image" src={imageUrl} alt={title} />
 				<div className="post-card-footer">
-					<h4 className="post-card-title">{title}</h4>
+					<h4 className="post-card-title">{titleForWiev}</h4>
 					<div className="post-card-info">
 						<div className="published-at">
 							<Icon
@@ -62,6 +66,7 @@ export const PostCard = styled(PostCardContainer)`
 
 	& .post-card-title {
 		margin: 0;
+		overflow-wrap: break-word;
 	}
 
 	& .post-card-info,
@@ -75,3 +80,11 @@ export const PostCard = styled(PostCardContainer)`
 		margin-top: 5px;
 	}
 `;
+
+PostCard.propTypes = {
+	id: PropTypes.string.isRequired,
+	title: PropTypes.string.isRequired,
+	imageUrl: PropTypes.string.isRequired,
+	publishedAt: PropTypes.string.isRequired,
+	commentsCount: PropTypes.number.isRequired,
+};

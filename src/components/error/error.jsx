@@ -1,4 +1,5 @@
 import { H2 } from '../h2/h2';
+import { PROP_TYPE } from '../../constants';
 import styled from 'styled-components';
 
 const ErrorContainer = ({ className, error }) => {
@@ -17,3 +18,7 @@ export const Error = styled(ErrorContainer)`
 	flex-direction: column;
 	align-items: center;
 `;
+
+Error.propTypes = {
+	error: PROP_TYPE.ERROR,
+};

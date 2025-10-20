@@ -1,6 +1,7 @@
 import { H2, Icon } from '../../../../components';
 import { useNavigate } from 'react-router-dom';
 import { SpecialPanel } from '../special-panel/special-panel.jsx';
+import { PROP_TYPE } from '../../../../constants';
 import styled from 'styled-components';
 
 const PostContentContainer = ({
@@ -44,3 +45,7 @@ export const PostContent = styled(PostContentContainer)`
 		font-size: 16px;
 	}
 `;
+
+PostContent.propTypes = {
+	post: PROP_TYPE.POST.isRequired,
+};

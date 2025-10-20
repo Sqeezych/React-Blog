@@ -6,6 +6,7 @@ import { SpecialPanel } from '../special-panel/special-panel.jsx';
 import { sanitizeContent } from './utils/sanitize-content.js';
 import { useServerRequest } from '../../../../hooks';
 import { savePostAsync } from '../../../../actions';
+import { PROP_TYPE } from '../../../../constants';
 import styled from 'styled-components';
 
 const PostFormContainer = ({
@@ -92,3 +93,7 @@ export const PostForm = styled(PostFormContainer)`
 		padding: 10px;
 	}
 `;
+
+PostForm.propTypes = {
+	post: PROP_TYPE.POST.isRequired,
+};
